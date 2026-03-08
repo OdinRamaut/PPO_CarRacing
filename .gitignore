@@ -27,24 +27,10 @@ Thumbs.db
 *.pkl
 *.pickle
 
-# --- Project Specific: Experiments ---
-# We want to keep the structure and reports, but ignore heavy data inside experiment folders
-
-# Ignore the models subdirectories in any experiment
-experiments/**/models/
-experiments/**/checkpoints/
-
-# Ignore TensorBoard binary event files (keep the folder for structure if needed)
-experiments/**/logs/events.out.tfevents*
-
-# Ignore raw replay buffers saved during training
-experiments/**/buffer/
 
 # Note: We intentionally DO NOT ignore .md, .yaml, and .csv files inside experiments/
 # to ensure reproducibility and reporting tracking in Git.
 
-/*.pdf
-/project_tree.txt
 /memo.txt
-/experiments/
-/outputs/
+outputs/runs
+
