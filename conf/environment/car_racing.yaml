@@ -1,0 +1,22 @@
+# conf/environment/car_racing.yaml
+id: "CarRacing-v3"
+stack_frames: 4
+
+reward_shaping:
+  constraints:
+    steering_smoothness:
+      enabled: false
+      coef: 0.1
+    speed_limit:
+      enabled: false
+      target: 20.0
+      coef: 0.001
+    survival_bonus:
+      enabled: false
+      reward: 0.1
+
+early_stop:
+  enabled: true
+  target_sum: -100.0
+  threshold: -50.0
+  penalty: ${calc_penalty:${environment.early_stop.target_sum}, ${environment.early_stop.threshold}}

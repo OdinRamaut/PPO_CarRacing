@@ -1,0 +1,47 @@
+experiment_name: "PPO_CarRacing_FINAL_CPU"
+seed: 42
+
+# --- 1. PPO Training Hyperparameters ---
+training:
+  device: "cpu"           # Use "cuda" if GPU is available, else "cpu"
+  total_timesteps: 2000000 # Total environment steps budget
+  learning_rate: 3.0e-4   # Initial Learning Rate (Standard PPO: 3e-4)
+  n_steps: 2048           # Number of steps to run for each environment per update
+  batch_size: 128          # Mini-batch size for optimization
+  n_epochs: 10            # Number of optimization epochs per batch
+  gamma: 0.99             # Discount factor
+  gae_lambda: 0.95        # Factor for trade-off of bias vs variance for GAE
+  clip_range: 0.2         # PPO Clipping parameter (epsilon)
+  ent_coef: 0.0         # Entropy coefficient for exploration
+  vf_coef: 0.5            # Value function coefficient in the loss function
+  max_grad_norm: 0.5      # Gradient clipping to prevent exploding gradients
+  n_envs: 4               # Number of parallel environments
+  adam_eps: 1.0e-5        # [NEW] Numerical stability term for Adam (was hardcoded)
+
+# --- 2. Learning Dynamics (Scheduler) ---
+scheduler:
+  anneal_lr: true         # [NEW] If true, Learning Rate decays linearly to 0
+  anneal_ent: False        # [NEW] If true, Entropy Coefficient decays linearly to 0
+
+# --- 3. Network Architecture ---
+network:
+  hidden_size: 512        # [NEW] Size of the dense feature layer (was hardcoded 512)
+  activation: "relu"      # [NEW] Activation function type: "relu", "tanh", or "gelu"
+
+# --- 4. Environment Configuration ---
+environment:
+  id: "CarRacing-v3"
+  render_mode: null       # "human" for visualization, null for training speed
+  stack_frames: 4         # CRITICAL: Number of frames to stack (state = 4x96x96)
+  frame_skip: 0           # How many frames to skip (0 to disable)
+
+  # 4a. Reward Engineering (Shaping)
+  reward_shaping:
+    custom_reward: false        # Master switch for CustomRewardWrapper
+    steering_penalty_coef: 0.5  # [NEW] Penalty weight for jerky steering (was hardcoded 0.5)
+
+  # 4b. Early Stopping (Safety & Speed)
+  early_stop:
+    enabled: true         # Master switch for EarlyStopWrapper
+    threshold: -20.0      # [NEW] Terminate episode if cumulative reward < threshold (was -50)
+    penalty: -50.0       # [NEW] Punishment added upon early termination (was -100)

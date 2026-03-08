@@ -1,0 +1,4 @@
+# conf/agent/ppo.yaml
+network:
+  hidden_size: 512
+  activation: "relu"  # Options: relu, tanh, gelu

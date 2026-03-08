@@ -1,0 +1,31 @@
+# conf/config.yaml
+defaults:
+  - environment: car_racing
+  - agent: ppo
+  - training: default
+  - _self_
+
+# High-level experiment tracking
+experiment_name: "baseline"
+seed: 42
+
+# Metadata for lineage tracking (used for resuming and fine-tuning)
+meta:
+  parent_run: null
+  resume_path: null
+
+# Hydra specific configuration: Where and how to save outputs
+hydra:
+  run:
+    # Standard academic directory structure: outputs/Experiment/Date_Time_Seed
+    dir: outputs/runs/${experiment_name}/${now:%Y-%m-%d_%H-%M-%S}_s${seed}
+  sweep:
+    # Used for hyperparameter search (batch running)
+    dir: outputs/runs/${experiment_name}/sweeps/${now:%Y-%m-%d_%H-%M-%S}
+    subdir: ${hydra.job.override_dirname}
+  job:
+    chdir: true
+    config:
+      override_dirname:
+        kv_sep: "="
+        item_sep: ","
